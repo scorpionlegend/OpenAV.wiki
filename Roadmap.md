@@ -93,12 +93,13 @@ Delivered:
 - [x] Directory and HTTP(S) update sources (HTTPS enforced except loopback)
 - [x] Multi-key trust files for key rotation, plus key generation and signing
 - [x] Bounded ZIP member scanning with decompression-bomb limits
-- [x] CLI: `watch`, `monitor`, and `update check|apply|status|rollback|keygen`
+- [x] Hosted signed update channel on GitHub Pages with a published trust key
+- [x] CLI: `watch`, `monitor`, and `update check|apply|status|rollback|keygen|sign`
 - [x] Cross-platform CI (Windows, Linux, macOS) with format, clippy, and tests
 
 Remaining:
 
-- [ ] Hosted update channel and automatic key distribution
+- [ ] Secure automated key distribution (currently manual and out-of-band)
 - [ ] On-access / kernel-level real-time protection
 - [ ] Behavioral enforcement (blocking, not just advisory findings)
 
