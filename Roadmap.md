@@ -93,6 +93,7 @@ Delivered:
 - [x] Directory and HTTP(S) update sources (HTTPS enforced except loopback)
 - [x] Multi-key trust files for key rotation, plus key generation and signing
 - [x] Bounded ZIP member scanning with decompression-bomb limits
+- [x] Graceful Ctrl+C scan cancellation
 - [x] Hosted signed update channel on GitHub Pages with a published trust key
 - [x] CLI: `watch`, `monitor`, and `update check|apply|status|rollback|keygen|sign`
 - [x] Cross-platform CI (Windows, Linux, macOS) with format, clippy, and tests
