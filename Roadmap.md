@@ -13,7 +13,7 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 | 3 | Signature engine: format, database, matching | **Complete** |
 | 4 | File analyzer: PE, ELF, Mach-O, scripts | **Complete** |
 | 5 | Heuristic engine: rules, confidence, explanations | **Complete** |
-| 6 | Threat management: history, quarantine, restore | Planned |
+| 6 | Threat management: history, quarantine, restore | **Complete** |
 | 7 | Advanced: real-time, behavior, secure updates | Planned |
 
 ## Phase 1 - Foundation (complete)
@@ -69,13 +69,15 @@ Safe, bounded inspection of file structures without executing anything, exposed 
 - [x] Advisory-only design: no deletion or quarantine from heuristics alone
 - [x] Unit and CLI integration tests
 
-## Phase 6 - Threat management (planned)
+## Phase 6 - Threat management (complete)
 
-- Threat history
-- Quarantine with integrity preservation and resistance to execution
-- Safe restoration
-- Detailed detection reports
-- False-positive reporting
+- [x] Persistent threat history with lifecycle actions (detected, quarantined, restored, removed, false positive)
+- [x] Quarantine vault with integrity preservation and non-executable storage
+- [x] Verified restoration that refuses to overwrite an existing file
+- [x] Explicit scan integration (`--quarantine`, `--history`) with heuristic opt-in
+- [x] CLI management: `quarantine list|info|restore|remove`, `history list|false-positive`
+- [x] False-positive reporting with analyst notes
+- [x] Path-traversal protection, private vault permissions, and tamper-detection tests
 
 ## Phase 7 - Advanced capabilities (planned)
 
