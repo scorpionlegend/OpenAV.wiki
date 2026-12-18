@@ -93,6 +93,7 @@ Delivered:
 - ✅ Atomic installation, installed-state verification, and rollback
 - ✅ Directory and HTTP(S) update sources (HTTPS enforced except loopback)
 - ✅ Multi-key trust files for key rotation, plus key generation and signing
+- ✅ Automated key rotation through signed transitions and a protected trust store
 - ✅ Bounded archive member scanning (ZIP, TAR, GZIP, TAR.GZ) with decompression-bomb limits
 - ✅ Parallel directory scanning with deterministic, order-preserving report merging
 - ✅ Byte-pattern rule engine (TOML rules, hex wildcards, ASCII strings)
@@ -103,7 +104,7 @@ Delivered:
 
 Remaining:
 
-- [ ] Secure automated key distribution (currently manual and out-of-band)
+- [ ] Initial trust-key distribution (out of band by design)
 - [ ] On-access / kernel-level real-time protection
 - [ ] Behavioral enforcement (blocking, not just advisory findings)
 
