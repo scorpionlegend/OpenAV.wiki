@@ -11,7 +11,7 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 | 1 | Foundation: workspace, core types, errors, CLI | **Complete** |
 | 2 | Basic scanner: files, directories, SHA-256, reports | **Complete** |
 | 3 | Signature engine: format, database, matching | **Complete** |
-| 4 | File analyzer: PE, ELF, Mach-O, scripts | **In progress** |
+| 4 | File analyzer: PE, ELF, Mach-O, scripts | **Complete** |
 | 5 | Heuristic engine: rules, confidence, explanations | Planned |
 | 6 | Threat management: history, quarantine, restore | Planned |
 | 7 | Advanced: real-time, behavior, secure updates | Planned |
@@ -45,16 +45,17 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 - [x] Built-in EICAR test signature
 - [x] Signature detector plugged into the scanner via the `Detector` trait
 
-## Phase 4 - File analyzer (in progress)
+## Phase 4 - File analyzer (complete)
 
-Safe, bounded inspection of file structures without executing anything.
+Safe, bounded inspection of file structures without executing anything, exposed through `openav analyze file <path>`.
 
-- [ ] File format identification
-- [ ] PE header and section inspection
-- [ ] ELF header and program header inspection
-- [ ] Mach-O thin and universal header inspection
-- [ ] Script analysis and suspicious characteristics
-- [ ] CLI surface for on-demand analysis
+- [x] File format identification (PE, ELF, Mach-O, archives, text)
+- [x] PE header and section inspection (entry point, subsystem, permissions, entropy)
+- [x] ELF header and program header inspection (W+X segments, executable stack)
+- [x] Mach-O thin and universal header inspection
+- [x] Script analysis and suspicious characteristics (language detection, obfuscation, download/execute)
+- [x] CLI surface for on-demand analysis with human and JSON output
+- [x] 39 analyzer tests covering valid, truncated, and malformed headers
 
 ## Phase 5 - Heuristic engine (planned)
 
