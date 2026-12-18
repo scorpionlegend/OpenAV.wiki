@@ -12,7 +12,7 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 | 2 | Basic scanner: files, directories, SHA-256, reports | **Complete** |
 | 3 | Signature engine: format, database, matching | **Complete** |
 | 4 | File analyzer: PE, ELF, Mach-O, scripts | **Complete** |
-| 5 | Heuristic engine: rules, confidence, explanations | Planned |
+| 5 | Heuristic engine: rules, confidence, explanations | **Complete** |
 | 6 | Threat management: history, quarantine, restore | Planned |
 | 7 | Advanced: real-time, behavior, secure updates | Planned |
 
@@ -57,13 +57,17 @@ Safe, bounded inspection of file structures without executing anything, exposed 
 - [x] CLI surface for on-demand analysis with human and JSON output
 - [x] 39 analyzer tests covering valid, truncated, and malformed headers
 
-## Phase 5 - Heuristic engine (planned)
+## Phase 5 - Heuristic engine (complete)
 
-- Weighted heuristic rules over analyzer facts
-- Suspicious file characteristics and potentially malicious structures
-- Detection confidence scoring
-- Explainable results listing every matched rule
-- False-positive management and conservative thresholds
+- [x] Weighted heuristic rules over analyzer facts
+- [x] Suspicious file characteristics and potentially malicious structures
+- [x] Detection confidence scoring derived from the heuristic score
+- [x] Explainable results listing every matched rule and its weight
+- [x] Conservative thresholds that keep one weak indicator below detection
+- [x] Findings always classified as suspicious, never confirmed malware
+- [x] Scanner integration with a `--no-heuristics` opt-out
+- [x] Advisory-only design: no deletion or quarantine from heuristics alone
+- [x] Unit and CLI integration tests
 
 ## Phase 6 - Threat management (planned)
 
