@@ -14,7 +14,7 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 | 4 | File analyzer: PE, ELF, Mach-O, scripts | **Complete** |
 | 5 | Heuristic engine: rules, confidence, explanations | **Complete** |
 | 6 | Threat management: history, quarantine, restore | **Complete** |
-| 7 | Advanced: real-time, behavior, secure updates | Planned |
+| 7 | Advanced: real-time, behavior, secure updates | **In progress** |
 
 ## Phase 1 - Foundation (complete)
 
@@ -79,13 +79,24 @@ Safe, bounded inspection of file structures without executing anything, exposed 
 - [x] False-positive reporting with analyst notes
 - [x] Path-traversal protection, private vault permissions, and tamper-detection tests
 
-## Phase 7 - Advanced capabilities (planned)
+## Phase 7 - Advanced capabilities (in progress)
 
-- Real-time scanning
-- Platform-specific filesystem monitoring
-- Process monitoring
-- Behavioral detection
-- Secure, authenticated definition updates
+Delivered:
+
+- [x] Real-time filesystem monitoring with debounced events (`openav watch`)
+- [x] Platform-native watching behind a safe cross-platform crate
+- [x] Ed25519-signed definition updates with size and digest verification
+- [x] Atomic installation, installed-state verification, and rollback
+- [x] CLI: `watch` and `update check|apply|status|rollback`
+- [x] Directory update source for offline updates and mirrors
+
+Remaining:
+
+- [ ] HTTPS update transport and a hosted update channel
+- [ ] Update key distribution and rotation
+- [ ] Process monitoring
+- [ ] Behavioral detection
+- [ ] On-access / kernel-level real-time protection
 
 ## Guiding principles
 
