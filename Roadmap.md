@@ -44,6 +44,8 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 - [x] Threat identification with severity and classification
 - [x] Built-in EICAR test signature
 - [x] Signature detector plugged into the scanner via the `Detector` trait
+- [x] Per-entry provenance (source and license) in format v2
+- [x] Curation CLI: `signatures add`, `merge`, `verify`, `stats`
 
 ## Phase 4 - File analyzer (complete)
 
