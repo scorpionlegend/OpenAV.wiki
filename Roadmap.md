@@ -91,7 +91,8 @@ Delivered:
 - [x] Ed25519-signed definition updates with size and digest verification
 - [x] Atomic installation, installed-state verification, and rollback
 - [x] Directory and HTTP(S) update sources (HTTPS enforced except loopback)
-- [x] Multi-key trust files for key rotation, plus key generation
+- [x] Multi-key trust files for key rotation, plus key generation and signing
+- [x] Bounded ZIP member scanning with decompression-bomb limits
 - [x] CLI: `watch`, `monitor`, and `update check|apply|status|rollback|keygen`
 - [x] Cross-platform CI (Windows, Linux, macOS) with format, clippy, and tests
 
