@@ -56,6 +56,7 @@ Safe, bounded inspection of file structures without executing anything, exposed 
 - ✅ ELF header and program header inspection (W+X segments, executable stack)
 - ✅ Mach-O thin and universal header inspection
 - ✅ Script analysis and suspicious characteristics (language detection, obfuscation, download/execute)
+- ✅ PDF and OLE/Office document indicators (JavaScript, auto actions, embedded files, macros, encryption)
 - ✅ CLI surface for on-demand analysis with human and JSON output
 - ✅ 39 analyzer tests covering valid, truncated, and malformed headers
 

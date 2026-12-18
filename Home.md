@@ -25,7 +25,7 @@ OpenAV is a modular, cross-platform antivirus engine written in Rust. It is buil
 - Glob exclusions, symlink cycle protection, size limits, per-file error recovery
 - Versioned, strictly validated signature databases
 - Signature detection with explainable findings
-- On-demand file analysis: PE / ELF / Mach-O headers, script indicators, entropy
+- On-demand file analysis: PE / ELF / Mach-O headers, script and document indicators, entropy
 - Explainable heuristic scoring with advisory-only findings
 - Signature database curation (`add`, `merge`, `verify`, `stats`) with per-entry provenance
 - Archive member scanning (ZIP, TAR, GZIP, TAR.GZ) with decompression-bomb protection
