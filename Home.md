@@ -28,7 +28,7 @@ OpenAV is a modular, cross-platform antivirus engine written in Rust. It is buil
 - On-demand file analysis: PE / ELF / Mach-O headers, script indicators, entropy
 - Explainable heuristic scoring with advisory-only findings
 - Signature database curation (`add`, `merge`, `verify`, `stats`) with per-entry provenance
-- ZIP member scanning with decompression-bomb protection
+- Archive member scanning (ZIP, TAR, GZIP, TAR.GZ) with decompression-bomb protection
 - Quarantine, threat history, verified restoration, and false-positive reporting
 - Real-time filesystem watching, process/behavioral monitoring, and signed definition updates (Phase 7 in progress)
 - Hosted signed update channel: https://scorpionlegend.github.io/OpenAV/updates
