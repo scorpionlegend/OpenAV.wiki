@@ -29,8 +29,8 @@ OpenAV is a modular, cross-platform antivirus engine written in Rust. It is buil
 - Explainable heuristic scoring with advisory-only findings
 - Signature database curation (`add`, `merge`, `verify`, `stats`) with per-entry provenance
 - Quarantine, threat history, verified restoration, and false-positive reporting
-- Real-time filesystem watching and signed definition updates (Phase 7 in progress)
-- CLI commands: `scan file`, `scan directory`, `analyze file`, `quarantine`, `history`, `watch`, `update`, `signatures info`, `status`
+- Real-time filesystem watching, process/behavioral monitoring, and signed definition updates (Phase 7 in progress)
+- CLI commands: `scan file`, `scan directory`, `analyze file`, `quarantine`, `history`, `watch`, `monitor`, `update`, `signatures info`, `status`
 - JSON output and scriptable exit codes (`0` clean, `1` detections, `2` error)
 
 ## Platform support

@@ -87,18 +87,19 @@ Delivered:
 
 - [x] Real-time filesystem monitoring with debounced events (`openav watch`)
 - [x] Platform-native watching behind a safe cross-platform crate
+- [x] Process monitoring and explainable behavioral scoring (`openav monitor`)
 - [x] Ed25519-signed definition updates with size and digest verification
 - [x] Atomic installation, installed-state verification, and rollback
-- [x] CLI: `watch` and `update check|apply|status|rollback`
+- [x] CLI: `watch`, `monitor`, and `update check|apply|status|rollback`
 - [x] Directory update source for offline updates and mirrors
+- [x] Cross-platform CI (Windows, Linux, macOS) with format, clippy, and tests
 
 Remaining:
 
 - [ ] HTTPS update transport and a hosted update channel
 - [ ] Update key distribution and rotation
-- [ ] Process monitoring
-- [ ] Behavioral detection
 - [ ] On-access / kernel-level real-time protection
+- [ ] Behavioral enforcement (blocking, not just advisory findings)
 
 ## Guiding principles
 
