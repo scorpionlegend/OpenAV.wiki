@@ -1,0 +1,104 @@
+# OpenAV Roadmap
+
+OpenAV is developed in phases. Each phase is complete only when its code compiles, its tests pass, and its documentation is updated. The project deliberately avoids claiming capabilities before they are implemented and tested.
+
+> **Development preview.** OpenAV is not production-ready antivirus. See the status table for what actually exists today.
+
+## Status at a glance
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 1 | Foundation: workspace, core types, errors, CLI | **Complete** |
+| 2 | Basic scanner: files, directories, SHA-256, reports | **Complete** |
+| 3 | Signature engine: format, database, matching | **Complete** |
+| 4 | File analyzer: PE, ELF, Mach-O, scripts | **In progress** |
+| 5 | Heuristic engine: rules, confidence, explanations | Planned |
+| 6 | Threat management: history, quarantine, restore | Planned |
+| 7 | Advanced: real-time, behavior, secure updates | Planned |
+
+## Phase 1 - Foundation (complete)
+
+- [x] Cargo workspace with edition 2024 and workspace dependency management
+- [x] Initial crates: core, scanner, signatures, analyzer, heuristics, CLI
+- [x] Shared types: detections, threat classification, severity, confidence
+- [x] Error handling and scan reports
+- [x] Initial `openav` CLI
+- [x] MIT license, README, contributing guide
+
+## Phase 2 - Basic scanner (complete)
+
+- [x] Single-file scanning
+- [x] Recursive directory scanning with depth limits
+- [x] Streaming SHA-256 hashing with a bounded header prefix
+- [x] Glob-based exclusions
+- [x] Symbolic-link handling with cycle detection
+- [x] Per-file error recovery and scan summaries
+- [x] Progress reporter and cancellation hooks
+- [x] Scan reports with counters, detections, errors, and duration
+
+## Phase 3 - Signature engine (complete)
+
+- [x] Versioned text signature database format
+- [x] Strict validation of untrusted databases (size, lines, entries, digests)
+- [x] SHA-256 lookup and signature matching
+- [x] Threat identification with severity and classification
+- [x] Built-in EICAR test signature
+- [x] Signature detector plugged into the scanner via the `Detector` trait
+
+## Phase 4 - File analyzer (in progress)
+
+Safe, bounded inspection of file structures without executing anything.
+
+- [ ] File format identification
+- [ ] PE header and section inspection
+- [ ] ELF header and program header inspection
+- [ ] Mach-O thin and universal header inspection
+- [ ] Script analysis and suspicious characteristics
+- [ ] CLI surface for on-demand analysis
+
+## Phase 5 - Heuristic engine (planned)
+
+- Weighted heuristic rules over analyzer facts
+- Suspicious file characteristics and potentially malicious structures
+- Detection confidence scoring
+- Explainable results listing every matched rule
+- False-positive management and conservative thresholds
+
+## Phase 6 - Threat management (planned)
+
+- Threat history
+- Quarantine with integrity preservation and resistance to execution
+- Safe restoration
+- Detailed detection reports
+- False-positive reporting
+
+## Phase 7 - Advanced capabilities (planned)
+
+- Real-time scanning
+- Platform-specific filesystem monitoring
+- Process monitoring
+- Behavioral detection
+- Secure, authenticated definition updates
+
+## Guiding principles
+
+1. OpenAV is an antivirus engine, not merely a file-hashing utility.
+2. The detection engine is reusable independently of the CLI.
+3. Cross-platform compatibility is considered from the beginning.
+4. Platform-specific functionality stays isolated behind abstractions.
+5. Security, reliability, and detection accuracy come first.
+6. The architecture stays extensible for future detection technologies.
+7. The project remains fully open source under the MIT license.
+8. No placeholder detection that falsely reports malware protection.
+9. Implemented features are clearly distinguished from planned ones.
+10. No claim of production-ready protection until capabilities are thoroughly tested.
+
+## How to help
+
+Contributions are welcome at every level. Start with [CONTRIBUTING.md](https://github.com/scorpionlegend/OpenAV/blob/main/CONTRIBUTING.md), pick a crate, and open an issue or pull request. Every change should pass:
+
+```sh
+cargo fmt --all
+cargo clippy --workspace --all-targets
+cargo test --workspace
+```
