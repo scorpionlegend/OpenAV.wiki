@@ -94,6 +94,7 @@ Delivered:
 - ✅ Directory and HTTP(S) update sources (HTTPS enforced except loopback)
 - ✅ Multi-key trust files for key rotation, plus key generation and signing
 - ✅ Bounded archive member scanning (ZIP, TAR, GZIP, TAR.GZ) with decompression-bomb limits
+- ✅ Parallel directory scanning with deterministic, order-preserving report merging
 - ✅ Graceful Ctrl+C scan cancellation
 - ✅ Hosted signed update channel on GitHub Pages with a published trust key
 - ✅ CLI: `watch`, `monitor`, and `update check|apply|status|rollback|keygen|sign`
