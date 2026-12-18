@@ -90,14 +90,14 @@ Delivered:
 - [x] Process monitoring and explainable behavioral scoring (`openav monitor`)
 - [x] Ed25519-signed definition updates with size and digest verification
 - [x] Atomic installation, installed-state verification, and rollback
-- [x] CLI: `watch`, `monitor`, and `update check|apply|status|rollback`
-- [x] Directory update source for offline updates and mirrors
+- [x] Directory and HTTP(S) update sources (HTTPS enforced except loopback)
+- [x] Multi-key trust files for key rotation, plus key generation
+- [x] CLI: `watch`, `monitor`, and `update check|apply|status|rollback|keygen`
 - [x] Cross-platform CI (Windows, Linux, macOS) with format, clippy, and tests
 
 Remaining:
 
-- [ ] HTTPS update transport and a hosted update channel
-- [ ] Update key distribution and rotation
+- [ ] Hosted update channel and automatic key distribution
 - [ ] On-access / kernel-level real-time protection
 - [ ] Behavioral enforcement (blocking, not just advisory findings)
 
