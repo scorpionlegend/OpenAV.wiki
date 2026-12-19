@@ -101,10 +101,10 @@ Delivered:
 - ✅ Hosted signed update channel on GitHub Pages with a published trust key
 - ✅ CLI: `watch`, `monitor`, and `update check|apply|status|rollback|keygen|sign`
 - ✅ Cross-platform CI (Windows, Linux, macOS) with format, clippy, and tests
+- ✅ Initial trust-key distribution (out of band by design)
 
 Remaining:
 
-- [ ] Initial trust-key distribution (out of band by design)
 - [ ] On-access / kernel-level real-time protection
 - [ ] Behavioral enforcement (blocking, not just advisory findings)
 
