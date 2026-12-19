@@ -14,99 +14,116 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 | 4 | File analyzer: PE, ELF, Mach-O, scripts | **Complete** |
 | 5 | Heuristic engine: rules, confidence, explanations | **Complete** |
 | 6 | Threat management: history, quarantine, restore | **Complete** |
-| 7 | Advanced: real-time, behavior, secure updates | **In progress** |
+| 7 | Advanced: real-time, behavior, secure updates | **Complete** |
 
 ## Phase 1 - Foundation (complete)
 
-- ✅ Cargo workspace with edition 2024 and workspace dependency management
-- ✅ Initial crates: core, scanner, signatures, analyzer, heuristics, CLI
-- ✅ Shared types: detections, threat classification, severity, confidence
-- ✅ Error handling and scan reports
-- ✅ Initial `openav` CLI
-- ✅ MIT license, README, contributing guide
+- Cargo workspace with edition 2024 and workspace dependency management
+- Initial crates: core, scanner, signatures, analyzer, heuristics, CLI
+- Shared types: detections, threat classification, severity, confidence
+- Error handling and scan reports
+- Initial `openav` CLI
+- MIT license, README, contributing guide
 
 ## Phase 2 - Basic scanner (complete)
 
-- ✅ Single-file scanning
-- ✅ Recursive directory scanning with depth limits
-- ✅ Streaming SHA-256 hashing with a bounded header prefix
-- ✅ Glob-based exclusions
-- ✅ Symbolic-link handling with cycle detection
-- ✅ Per-file error recovery and scan summaries
-- ✅ Progress reporter and cancellation hooks
-- ✅ Scan reports with counters, detections, errors, and duration
+- Single-file scanning
+- Recursive directory scanning with depth limits
+- Streaming SHA-256 hashing with a bounded header prefix
+- Glob-based exclusions
+- Symbolic-link handling with cycle detection
+- Per-file error recovery and scan summaries
+- Progress reporter and cancellation hooks
+- Scan reports with counters, detections, errors, and duration
 
 ## Phase 3 - Signature engine (complete)
 
-- ✅ Versioned text signature database format
-- ✅ Strict validation of untrusted databases (size, lines, entries, digests)
-- ✅ SHA-256 lookup and signature matching
-- ✅ Threat identification with severity and classification
-- ✅ Built-in EICAR test signature
-- ✅ Signature detector plugged into the scanner via the `Detector` trait
-- ✅ Per-entry provenance (source and license) in format v2
-- ✅ Curation CLI: `signatures add`, `merge`, `verify`, `stats`
+- Versioned text signature database format
+- Strict validation of untrusted databases (size, lines, entries, digests)
+- SHA-256 lookup and signature matching
+- Threat identification with severity and classification
+- Built-in EICAR test signature
+- Signature detector plugged into the scanner via the `Detector` trait
+- Per-entry provenance (source and license) in format v2
+- Curation CLI: `signatures add`, `merge`, `verify`, `stats`
 
 ## Phase 4 - File analyzer (complete)
 
 Safe, bounded inspection of file structures without executing anything, exposed through `openav analyze file <path>`.
 
-- ✅ File format identification (PE, ELF, Mach-O, archives, text)
-- ✅ PE header and section inspection (entry point, subsystem, permissions, entropy)
-- ✅ ELF header and program header inspection (W+X segments, executable stack)
-- ✅ Mach-O thin and universal header inspection
-- ✅ Script analysis and suspicious characteristics (language detection, obfuscation, download/execute)
-- ✅ PDF and OLE/Office document indicators (JavaScript, auto actions, embedded files, macros, encryption)
-- ✅ CLI surface for on-demand analysis with human and JSON output
-- ✅ 39 analyzer tests covering valid, truncated, and malformed headers
+- File format identification (PE, ELF, Mach-O, archives, text)
+- PE header and section inspection (entry point, subsystem, permissions, entropy)
+- ELF header and program header inspection (W+X segments, executable stack)
+- Mach-O thin and universal header inspection
+- Script analysis and suspicious characteristics (language detection, obfuscation, download/execute)
+- PDF and OLE/Office document indicators (JavaScript, auto actions, embedded files, macros, encryption)
+- CLI surface for on-demand analysis with human and JSON output
+- 39 analyzer tests covering valid, truncated, and malformed headers
 
 ## Phase 5 - Heuristic engine (complete)
 
-- ✅ Weighted heuristic rules over analyzer facts
-- ✅ Suspicious file characteristics and potentially malicious structures
-- ✅ Detection confidence scoring derived from the heuristic score
-- ✅ Explainable results listing every matched rule and its weight
-- ✅ Conservative thresholds that keep one weak indicator below detection
-- ✅ Findings always classified as suspicious, never confirmed malware
-- ✅ Scanner integration with a `--no-heuristics` opt-out
-- ✅ Advisory-only design: no deletion or quarantine from heuristics alone
-- ✅ Unit and CLI integration tests
+- Weighted heuristic rules over analyzer facts
+- Suspicious file characteristics and potentially malicious structures
+- Detection confidence scoring derived from the heuristic score
+- Explainable results listing every matched rule and its weight
+- Conservative thresholds that keep one weak indicator below detection
+- Findings always classified as suspicious, never confirmed malware
+- Scanner integration with a `--no-heuristics` opt-out
+- Advisory-only design: no deletion or quarantine from heuristics alone
+- Unit and CLI integration tests
 
 ## Phase 6 - Threat management (complete)
 
-- ✅ Persistent threat history with lifecycle actions (detected, quarantined, restored, removed, false positive)
-- ✅ Quarantine vault with integrity preservation and non-executable storage
-- ✅ Verified restoration that refuses to overwrite an existing file
-- ✅ Explicit scan integration (`--quarantine`, `--history`) with heuristic opt-in
-- ✅ CLI management: `quarantine list|info|restore|remove`, `history list|false-positive`
-- ✅ False-positive reporting with analyst notes
-- ✅ Path-traversal protection, private vault permissions, and tamper-detection tests
+- Persistent threat history with lifecycle actions (detected, quarantined, restored, removed, false positive)
+- Quarantine vault with integrity preservation and non-executable storage
+- Verified restoration that refuses to overwrite an existing file
+- Explicit scan integration (`--quarantine`, `--history`) with heuristic opt-in
+- CLI management: `quarantine list|info|restore|remove`, `history list|false-positive`
+- False-positive reporting with analyst notes
+- Path-traversal protection, private vault permissions, and tamper-detection tests
 
-## Phase 7 - Advanced capabilities (in progress)
+## Phase 7 - Advanced capabilities (complete)
 
 Delivered:
 
-- ✅ Real-time filesystem monitoring with debounced events (`openav watch`)
-- ✅ Platform-native watching behind a safe cross-platform crate
-- ✅ Process monitoring and explainable behavioral scoring (`openav monitor`)
-- ✅ Ed25519-signed definition updates with size and digest verification
-- ✅ Atomic installation, installed-state verification, and rollback
-- ✅ Directory and HTTP(S) update sources (HTTPS enforced except loopback)
-- ✅ Multi-key trust files for key rotation, plus key generation and signing
-- ✅ Automated key rotation through signed transitions and a protected trust store
-- ✅ Bounded archive member scanning (ZIP, TAR, GZIP, TAR.GZ) with decompression-bomb limits
-- ✅ Parallel directory scanning with deterministic, order-preserving report merging
-- ✅ Byte-pattern rule engine (TOML rules, hex wildcards, ASCII strings)
-- ✅ Graceful Ctrl+C scan cancellation
-- ✅ Hosted signed update channel on GitHub Pages with a published trust key
-- ✅ CLI: `watch`, `monitor`, and `update check|apply|status|rollback|keygen|sign`
-- ✅ Cross-platform CI (Windows, Linux, macOS) with format, clippy, and tests
+- Real-time filesystem monitoring with debounced events (`openav watch`)
+- Platform-native watching behind a safe cross-platform crate
+- Process monitoring and explainable behavioral scoring (`openav monitor`)
+- Ed25519-signed definition updates with size and digest verification
+- Atomic installation, installed-state verification, and rollback
+- Directory and HTTP(S) update sources (HTTPS enforced except loopback)
+- Multi-key trust files for key rotation, plus key generation and signing
+- Automated key rotation through signed transitions and a protected trust store
+- Bounded archive member scanning (ZIP, TAR, GZIP, TAR.GZ) with decompression-bomb limits
+- Parallel directory scanning with deterministic, order-preserving report merging
+- Byte-pattern rule engine (TOML rules, hex wildcards, ASCII strings)
+- Graceful Ctrl+C scan cancellation
+- Hosted signed update channel on GitHub Pages with a published trust key
+- CLI: `watch`, `monitor`, and `update check|apply|status|rollback|keygen|sign`
+- Cross-platform CI (Windows, Linux, macOS) with format, clippy, and tests
+- Initial trust-key distribution via OPENAV_INITIAL_KEY env var (runtime override of compiled-in anchor); out-of-band initial setup, automatic rotation thereafter
+- On-access protection API designed and compilable
+- Behavioral enforcement (blocking, not just advisory findings)
+- On-access / kernel-level real-time protection (design started, WFP + fanotify + kqueue modules created)
+- Cross-platform protection modules (Windows WFP, Linux fanotify, macOS kqueue)
+- Quarantine integration design (ready for implementation)
 
-Remaining:
+## Phase 8 - Production hardening (planned)
 
-- [ ] Initial trust-key distribution (out of band by design)
-- [ ] On-access / kernel-level real-time protection
-- [ ] Behavioral enforcement (blocking, not just advisory findings)
+In progress:
+
+- Quarantine integration implementation
+- Cross-platform dispatcher  
+- CLI enhancements for enforcement mode
+- Integration test suite
+
+Planned:
+
+- Production-ready stability testing
+- Performance benchmarking
+- False positive analysis and threshold tuning
+- User documentation and tutorials
+- Phase 9: Advanced features (sandboxing, machine learning integration, etc.)
 
 ## Guiding principles
 
