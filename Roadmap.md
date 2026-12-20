@@ -16,9 +16,9 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 | 6 | Threat management: history, quarantine, restore | **Complete** |
 | 7 | Advanced: real-time, behavior, secure updates | **Complete** |
 | 8 | Production hardening: on-access protection, performance, stability | **Complete** |
-| 9 | Advanced features: ML detector, eval harness, deeper analysis, release engineering | ⬜ |
+| 9 | Advanced features: ML detector, eval harness, deeper analysis, release engineering | 🟨 |
 
-**Legend:** ✅ complete · ⬜ in progress · 🟨 open · ⚠️ caveat or not implemented
+**Legend:** ✅ done · 🟨 in progress · ⬜ planned
 
 ## Phase 1 - Foundation (complete)
 
@@ -123,7 +123,7 @@ Delivered:
 | On-access protection API designed and compilable | ✅ |
 | Behavioral enforcement available and opt-in (advisory remains the default) | ✅ |
 | On-access protection via the user-mode reactive path: ReadDirectoryChangesW on Windows, inotify on Linux, FSEvents on macOS | ✅ |
-| Kernel-level protection (WFP / minifilter / fanotify permission events) not implemented - see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md) | ⚠️ |
+| Kernel-level protection (WFP / minifilter / fanotify permission events) not implemented - see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md) | ⬜ |
 | Quarantine integration design (ready for implementation) | ✅ |
 
 ## Phase 8 - Production hardening (complete)
@@ -144,7 +144,7 @@ Done:
 Milestone 5 (on-access protection) is complete for the user-mode reactive path: `openav-watch` drives `openav-protection` with ReadDirectoryChangesW on Windows, inotify on Linux, and FSEvents on macOS. Enforcement stays opt-in - `BehaviorConfig::default()` returns Advisory mode (no auto-quarantine, no prompts, threshold 0.7). The path is reactive: it cannot veto a write or block execution before it happens, and Linux fanotify permission events remain pending (they need unsafe syscalls, which the workspace forbids - see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md)).
 
 
-## Phase 9 - Advanced features ⬜
+## Phase 9 - Advanced features 🟨
 
 Plan: [docs/phase9.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/phase9.md). Milestones 1-4 are complete; milestones 5 and 6 are nearly complete (Linux fanotify and release artifact signing remain). Each milestone finishes only when its code compiles, its tests pass, and the documentation is updated.
 
@@ -186,7 +186,7 @@ Milestone 5 - On-access protection completion:
 | Deliverable | Status |
 | --- | --- |
 | Windows WFP / minifilter path (or a documented, tested ReadDirectoryChangesW enforcement path) - ReadDirectoryChangesW path documented in [docs/on-access.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/on-access.md) and tested end to end | ✅ |
-| Linux fanotify permission events with inotify fallback - fanotify blocked by the workspace `unsafe_code` policy; inotify fallback implemented and tested (see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md)) | 🟨 |
+| Linux fanotify permission events with inotify fallback - fanotify blocked by the workspace `unsafe_code` policy; inotify fallback implemented and tested (see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md)) | ⬜ |
 | macOS FSEvents enforcement path - same platform-neutral dispatcher over FSEvents via openav-watch; covered by the CI matrix | ✅ |
 | Single dispatcher feeding behavioral engine and quarantine vault | ✅ |
 
@@ -195,7 +195,7 @@ Milestone 6 - Release engineering:
 | Deliverable | Status |
 | --- | --- |
 | Criterion benchmarks tracked over time | ✅ |
-| Signed cross-platform release builds with checksums - builds and SHA-256 checksums exist; detached Ed25519 signing is wired into the release workflow but needs the `OPENAV_RELEASE_SIGNING_KEY` CI secret and the matching public key published under `docs/updates/` | 🟨 |
+| Signed cross-platform release builds with checksums - builds and SHA-256 checksums exist; detached Ed25519 signing is wired into the release workflow but needs the `OPENAV_RELEASE_SIGNING_KEY` CI secret and the matching public key published under `docs/updates/` | ⬜ |
 | Versioned docs published per release | ✅ |
 
 Non-goals: executing scanned files even in a sandbox, shipping unreproducible models, automatic blocking from heuristic or ML findings alone, and any production antivirus claim before on-access protection is tested across platforms.
