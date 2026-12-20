@@ -141,7 +141,7 @@ Milestone 2 - Evaluation harness:
 
 Milestone 3 - Deeper static analysis (sandboxing of analysis, never execution):
 
-- [ ] Per-file CPU, memory, and archive-member budgets
+✅ Per-file CPU, memory, and archive-member budgets  
 - [ ] Recursive archive inspection with depth limits and cycle protection
 - [ ] Bounded static script deobfuscation feeding existing indicators
 
