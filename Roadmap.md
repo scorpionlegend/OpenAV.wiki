@@ -163,7 +163,7 @@ Milestone 5 - On-access protection completion:
 Milestone 6 - Release engineering:
 
 - [x] Criterion benchmarks tracked over time
-- [ ] Signed cross-platform release builds with checksums - builds and SHA-256 checksums exist; artifact signing needs a CI-held Ed25519 key
+- [ ] Signed cross-platform release builds with checksums - builds and SHA-256 checksums exist; detached Ed25519 signing is wired into the release workflow but needs the `OPENAV_RELEASE_SIGNING_KEY` CI secret and the matching public key published under `docs/updates/`
 - [x] Versioned docs published per release
 
 Non-goals: executing scanned files even in a sandbox, shipping unreproducible models, automatic blocking from heuristic or ML findings alone, and any production antivirus claim before on-access protection is tested across platforms.
