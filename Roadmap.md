@@ -125,6 +125,50 @@ Planned:
 
 - [ ] Phase 9: Advanced features (sandboxing, machine learning integration, etc.) - plan written, see [docs/phase9.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/phase9.md)
 
+## Phase 9 - Advanced features (planned)
+
+Plan: [docs/phase9.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/phase9.md). Nothing here is implemented yet; each milestone finishes only when its code compiles, its tests pass, and the documentation is updated.
+
+Milestone 1 - Pluggable ML detector interface:
+
+- [ ] ModelDetector over the existing Detector trait, with a documented feature-vector schema from analyzer facts
+- [ ] Feature-gated model backends; default build contains no model or inference dependency
+- [ ] Reproducible reference model (logistic regression) to test the wiring end to end
+- [ ] A missing or failing model degrades to no findings, never aborts a scan
+
+Milestone 2 - Evaluation harness:
+
+- [ ] Benign/malicious corpus layout (no live malware in the repository)
+- [ ] openav-eval harness reporting TP/FP/TN/FN with per-rule attribution
+- [ ] Recorded baselines, gated in CI against regressions
+
+Milestone 3 - Deeper static analysis (sandboxing of analysis, never execution):
+
+- [ ] Per-file CPU, memory, and archive-member budgets
+- [ ] Recursive archive inspection with depth limits and cycle protection
+- [ ] Bounded static script deobfuscation feeding existing indicators
+
+Milestone 4 - Behavioral observation mode:
+
+- [ ] Bounded per-process timeline instead of polling snapshots only
+- [ ] Timeline-driven rules with synthetic-input unit tests
+- [ ] Enforcement stays opt-in; advisory remains the default
+
+Milestone 5 - On-access protection completion:
+
+- [ ] Windows WFP / minifilter path (or a documented, tested ReadDirectoryChangesW enforcement path)
+- [ ] Linux fanotify permission events with inotify fallback
+- [ ] macOS FSEvents enforcement path
+- [ ] Single dispatcher feeding behavioral engine and quarantine vault
+
+Milestone 6 - Release engineering:
+
+- [ ] Criterion benchmarks tracked over time
+- [ ] Signed cross-platform release builds with checksums
+- [ ] Versioned docs published per release
+
+Non-goals: executing scanned files even in a sandbox, shipping unreproducible models, automatic blocking from heuristic or ML findings alone, and any production antivirus claim before on-access protection is tested across platforms.
+
 ## Guiding principles
 
 1. OpenAV is an antivirus engine, not merely a file-hashing utility.
