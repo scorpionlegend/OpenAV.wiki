@@ -137,7 +137,7 @@ Milestone 2 - Evaluation harness:
 
 ✅ Benign/malicious corpus layout (no live malware in the repository)  
 ✅ openav-eval harness reporting TP/FP/TN/FN with per-rule attribution  
-- [ ] Recorded baselines, gated in CI against regressions
+✅ Recorded baselines, gated in CI against regressions  
 
 Milestone 3 - Deeper static analysis (sandboxing of analysis, never execution):
 
