@@ -155,16 +155,16 @@ Milestone 4 - Behavioral observation mode:
 
 Milestone 5 - On-access protection completion:
 
-- [ ] Windows WFP / minifilter path (or a documented, tested ReadDirectoryChangesW enforcement path)
-- [ ] Linux fanotify permission events with inotify fallback
-- [ ] macOS FSEvents enforcement path
-- [ ] Single dispatcher feeding behavioral engine and quarantine vault
+- [x] Windows WFP / minifilter path (or a documented, tested ReadDirectoryChangesW enforcement path) - ReadDirectoryChangesW path documented in [docs/on-access.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/on-access.md) and tested end to end
+- [ ] Linux fanotify permission events with inotify fallback - fanotify blocked by the workspace `unsafe_code` policy; inotify fallback implemented and tested (see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md))
+- [x] macOS FSEvents enforcement path - same platform-neutral dispatcher over FSEvents via openav-watch; covered by the CI matrix
+- [x] Single dispatcher feeding behavioral engine and quarantine vault
 
 Milestone 6 - Release engineering:
 
-- [ ] Criterion benchmarks tracked over time
-- [ ] Signed cross-platform release builds with checksums
-- [ ] Versioned docs published per release
+- [x] Criterion benchmarks tracked over time
+- [ ] Signed cross-platform release builds with checksums - builds and SHA-256 checksums exist; artifact signing needs a CI-held Ed25519 key
+- [x] Versioned docs published per release
 
 Non-goals: executing scanned files even in a sandbox, shipping unreproducible models, automatic blocking from heuristic or ML findings alone, and any production antivirus claim before on-access protection is tested across platforms.
 
