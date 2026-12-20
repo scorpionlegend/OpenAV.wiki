@@ -147,7 +147,7 @@ Milestone 3 - Deeper static analysis (sandboxing of analysis, never execution):
 
 Milestone 4 - Behavioral observation mode:
 
-- [ ] Bounded per-process timeline instead of polling snapshots only
+✅ Bounded per-process timeline instead of polling snapshots only  
 - [ ] Timeline-driven rules with synthetic-input unit tests
 - [ ] Enforcement stays opt-in; advisory remains the default
 
