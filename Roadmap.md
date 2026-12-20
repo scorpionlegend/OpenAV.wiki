@@ -123,7 +123,7 @@ Done:
 
 Planned:
 
-- [ ] Phase 9: Advanced features (sandboxing, machine learning integration, etc.)
+- [ ] Phase 9: Advanced features (sandboxing, machine learning integration, etc.) - plan written, see [docs/phase9.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/phase9.md)
 
 ## Guiding principles
 
