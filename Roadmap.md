@@ -16,7 +16,9 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 | 6 | Threat management: history, quarantine, restore | **Complete** |
 | 7 | Advanced: real-time, behavior, secure updates | **Complete** |
 | 8 | Production hardening: on-access protection, performance, stability | **Complete** |
-| 9 | Advanced features: ML detector, eval harness, deeper analysis, release engineering | **In progress** |
+| 9 | Advanced features: ML detector, eval harness, deeper analysis, release engineering | ⬜ |
+
+**Legend:** ✅ complete · ⬜ in progress · 🔲 open · ⚠️ caveat or not implemented
 
 ## Phase 1 - Foundation (complete)
 
@@ -142,7 +144,7 @@ Done:
 Milestone 5 (on-access protection) is complete for the user-mode reactive path: `openav-watch` drives `openav-protection` with ReadDirectoryChangesW on Windows, inotify on Linux, and FSEvents on macOS. Enforcement stays opt-in - `BehaviorConfig::default()` returns Advisory mode (no auto-quarantine, no prompts, threshold 0.7). The path is reactive: it cannot veto a write or block execution before it happens, and Linux fanotify permission events remain pending (they need unsafe syscalls, which the workspace forbids - see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md)).
 
 
-## Phase 9 - Advanced features (in progress)
+## Phase 9 - Advanced features ⬜
 
 Plan: [docs/phase9.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/phase9.md). Milestones 1-4 are complete; milestones 5 and 6 are nearly complete (Linux fanotify and release artifact signing remain). Each milestone finishes only when its code compiles, its tests pass, and the documentation is updated.
 
