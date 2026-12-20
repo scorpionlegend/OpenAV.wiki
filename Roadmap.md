@@ -130,7 +130,7 @@ Milestone 1 - Pluggable ML detector interface:
 
 ✅ ModelDetector over the existing Detector trait, with a documented feature-vector schema from analyzer facts  
 ✅ Feature-gated model backends; default build contains no model or inference dependency  
-- [ ] Reproducible reference model (logistic regression) to test the wiring end to end
+✅ Reproducible reference model (logistic regression) to test the wiring end to end  
 - [ ] A missing or failing model degrades to no findings, never aborts a scan
 
 Milestone 2 - Evaluation harness:
