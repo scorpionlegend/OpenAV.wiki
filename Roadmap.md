@@ -103,12 +103,12 @@ Delivered:
 ✅ Cross-platform CI (Windows, Linux, macOS) with format, clippy, and tests  
 ✅ Initial trust-key distribution via OPENAV_INITIAL_KEY env var (runtime override of compiled-in anchor); out-of-band initial setup, automatic rotation thereafter  
 ✅ On-access protection API designed and compilable  
-✅ Behavioral enforcement (blocking, not just advisory findings)  
-✅ On-access / kernel-level real-time protection (design started, WFP + fanotify + kqueue modules created)  
-✅ Cross-platform protection modules (Windows WFP, Linux fanotify, macOS kqueue)  
+✅ Behavioral enforcement available and opt-in (advisory remains the default)  
+✅ On-access protection via the user-mode reactive path: ReadDirectoryChangesW on Windows, inotify on Linux, FSEvents on macOS  
+⚠️ Kernel-level protection (WFP / minifilter / fanotify permission events) not implemented - see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md)  
 ✅ Quarantine integration design (ready for implementation)  
 
-## Phase 8 - Production hardening (in progress)
+## Phase 8 - Production hardening (complete)
 
 Done:
 
@@ -121,10 +121,12 @@ Done:
 ✅ False positive analysis and threshold tuning  
 ✅ User documentation and tutorials  
 
+Milestone 5 (on-access protection) is complete for the user-mode reactive path: `openav-watch` drives `openav-protection` with ReadDirectoryChangesW on Windows, inotify on Linux, and FSEvents on macOS. Enforcement stays opt-in - `BehaviorConfig::default()` returns Advisory mode (no auto-quarantine, no prompts, threshold 0.7). The path is reactive: it cannot veto a write or block execution before it happens, and Linux fanotify permission events remain pending (they need unsafe syscalls, which the workspace forbids - see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md)).
 
-## Phase 9 - Advanced features (planned)
 
-Plan: [docs/phase9.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/phase9.md). Nothing here is implemented yet; each milestone finishes only when its code compiles, its tests pass, and the documentation is updated.
+## Phase 9 - Advanced features (in progress)
+
+Plan: [docs/phase9.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/phase9.md). Milestones 1 and 2 are complete; the rest are planned. Each milestone finishes only when its code compiles, its tests pass, and the documentation is updated.
 
 Milestone 1 - Pluggable ML detector interface:
 
