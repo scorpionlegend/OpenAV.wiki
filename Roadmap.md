@@ -123,7 +123,7 @@ Delivered:
 | On-access protection API designed and compilable | ✅ |
 | Behavioral enforcement available and opt-in (advisory remains the default) | ✅ |
 | On-access protection via the user-mode reactive path: ReadDirectoryChangesW on Windows, inotify on Linux, FSEvents on macOS | ✅ |
-| Kernel-level protection (WFP / minifilter / fanotify permission events) not implemented - see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md) | □ |
+| Kernel-level protection: Linux fanotify permission events implemented; Windows WFP/minifilter and macOS kernel paths not implemented - see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md) | 🟨 |
 | Quarantine integration design (ready for implementation) | ✅ |
 
 ## Phase 8 - Production hardening (complete)
@@ -186,7 +186,7 @@ Milestone 5 - On-access protection completion:
 | Deliverable | Status |
 | --- | --- |
 | Windows WFP / minifilter path (or a documented, tested ReadDirectoryChangesW enforcement path) - ReadDirectoryChangesW path documented in [docs/on-access.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/on-access.md) and tested end to end | ✅ |
-| Linux fanotify permission events with inotify fallback - fanotify blocked by the workspace `unsafe_code` policy; inotify fallback implemented and tested (see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md)) | □ |
+| Linux fanotify permission events with inotify fallback - implemented via the safe `fanotify-rs` wrapper (no unsafe code); kernel permission blocking needs `CAP_SYS_ADMIN`, inotify fallback otherwise; kernel round trip verified as root (see [docs/fanotify-status.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/fanotify-status.md)) | ✅ |
 | macOS FSEvents enforcement path - same platform-neutral dispatcher over FSEvents via openav-watch; covered by the CI matrix | ✅ |
 | Single dispatcher feeding behavioral engine and quarantine vault | ✅ |
 
