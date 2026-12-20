@@ -15,6 +15,8 @@ OpenAV is developed in phases. Each phase is complete only when its code compile
 | 5 | Heuristic engine: rules, confidence, explanations | **Complete** |
 | 6 | Threat management: history, quarantine, restore | **Complete** |
 | 7 | Advanced: real-time, behavior, secure updates | **Complete** |
+| 8 | Production hardening: on-access protection, performance, stability | **Complete** |
+| 9 | Advanced features: ML detector, eval harness, deeper analysis, release engineering | **In progress** |
 
 ## Phase 1 - Foundation (complete)
 
