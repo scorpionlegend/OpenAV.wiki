@@ -121,9 +121,6 @@ Done:
 ✅ False positive analysis and threshold tuning  
 ✅ User documentation and tutorials  
 
-Planned:
-
-- [ ] Phase 9: Advanced features (sandboxing, machine learning integration, etc.) - plan written, see [docs/phase9.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/phase9.md)
 
 ## Phase 9 - Advanced features (planned)
 
@@ -131,7 +128,7 @@ Plan: [docs/phase9.md](https://github.com/scorpionlegend/OpenAV/blob/main/docs/p
 
 Milestone 1 - Pluggable ML detector interface:
 
-- [ ] ModelDetector over the existing Detector trait, with a documented feature-vector schema from analyzer facts
+✅ ModelDetector over the existing Detector trait, with a documented feature-vector schema from analyzer facts  
 - [ ] Feature-gated model backends; default build contains no model or inference dependency
 - [ ] Reproducible reference model (logistic regression) to test the wiring end to end
 - [ ] A missing or failing model degrades to no findings, never aborts a scan
